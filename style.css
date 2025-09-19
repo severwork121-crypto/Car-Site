@@ -1,0 +1,389 @@
+.comfortaa-font1 {
+  font-family: "Comfortaa", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.racing-sans-one-regular {
+  font-family: "Racing Sans One", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+/* RUSSIAN FONT */
+.ibm-plex-sans-text1 {
+  font-family: "IBM Plex Sans", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 500;
+  font-style: normal;
+}
+
+
+.cormorant-garamond-text2> {
+  font-family: "Cormorant Garamond", serif;
+  font-optical-sizing: auto;
+  font-weight: 500;
+  font-style: normal;
+}
+
+body {
+    background: linear-gradient(1deg, #f4f8fb 0%, #eaf3fa 40%, #b6d0f7 100%);
+    /* Можно добавить плавную анимацию для динамики */
+    min-height: 100vh;
+    /* fallback на случай, если градиент не поддерживается */
+    background-color: #f4f8fb;
+    margin-left: 0;
+    padding-top: 90px; /* высота .header-combo + небольшой запас */
+}
+
+.header-combo {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1200; /* выше, чем у .side-menu и .side-menu.open */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    background: #ffffff;
+    padding: 20px 32px;
+    /*border-radius: 0 0 16px 16px;*/
+    box-shadow: 0 4px 24px rgba(30, 42, 73, 0.08);
+    max-width: none;
+    width: 100%;
+    margin: 0;
+}
+
+.header-combo h1 {
+    margin: 0;
+    font-family: "Cormorant Garamond", serif;
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: black; /* глубокий синий */
+    text-align: center;
+    letter-spacing: 2px;
+}
+
+/*.verh {
+    width: 60px;
+    height: 60px;
+    background: #4e9cff;
+    border-radius: 50%;
+    /* Можно добавить иконку или текст 
+}*/
+
+.slider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 10% auto 0 auto;
+    gap: 20px;
+    background: #ffffff;
+    padding: 28px 40px;
+    border-radius: 16px;
+    box-shadow: 0 4px 24px rgba(30, 42, 73, 0.08);
+    max-width: 540px;
+    /* фиксированная ширина и высота окна слайдера */
+    width: 400px;
+    height: 260px;
+    position: relative;
+    overflow: hidden;
+}
+
+.slider-img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 12px;
+    border: 2px solid #4e9cff;
+    background: #eaf3fa;
+    box-shadow: 0 2px 8px rgba(78, 156, 255, 0.08);
+    transition: opacity 0.4s;
+    opacity: 1;
+    margin: 0 auto;
+}
+.slider-img.fade {
+    opacity: 0;
+}
+
+.slider-btn {
+    background: rgba(30, 42, 73, 0.25); /* полупрозрачный глубокий синий */
+    color: #fff;
+    border: none;
+    border-radius: 50%;
+    width: 44px;
+    height: 44px;
+    font-size: 1.7rem;
+    cursor: pointer;
+    transition: background 0.25s, transform 0.2s, opacity 0.25s;
+    box-shadow: 0 2px 8px rgba(30, 42, 73, 0.10);
+    opacity: 0.7;
+    backdrop-filter: blur(2px);
+}
+.slider-btn:hover {
+    background: rgba(78, 156, 255, 0.35); /* полупрозрачный голубой */
+    transform: scale(1.12);
+    opacity: 1;
+}
+
+/* Адаптивность для мобильных */
+@media (max-width: 600px) {
+    .header-combo, .slider {
+        flex-direction: column;
+        padding: 16px 8px;
+        max-width: 98vw;
+    }
+    .slider-img {
+        width: 90vw;
+        height: 160px;
+    }
+}
+
+.info-text {
+    font-family: "IBM Plex Sans", sans-serif ;
+    max-width: 600px;
+    margin: 32px auto 0 auto;
+    text-align: center;
+    font-size: 1.15rem;
+    color: black;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(30, 42, 73, 0.04);
+    padding: 18px 28px;
+    letter-spacing: 0.2px;
+}
+
+.sliders-row {
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+    margin: 80px auto 0 auto;
+    flex-wrap: wrap;
+}
+
+.slider-block {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.slider-title {
+    font-family: "Comfortaa", sans-serif;
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: #1e2a49;
+    margin-bottom: 12px;
+    letter-spacing: 0.5px;
+    text-align: center;
+}
+
+.side-menu {
+    font-family: "Cormorant Garamond", serif;
+    position: fixed;
+    top: 90px;
+    left: 0;
+    width: 220px;
+    height: 100vh;
+    background: linear-gradient(135deg, #1e2a49 80%, #4e9cff 100%);
+    box-shadow: 2px 0 16px rgba(30,42,73,0.08);
+    transform: translateX(-100%);
+    transition: transform 0.3s;
+    z-index: 1100; /* ниже, чем у .header-combo */
+    padding-top: 60px;
+}
+.side-menu.open {
+    transform: translateX(0);
+}
+.side-menu ul {
+    font-family: "Cormorant Garamond", serif;
+    list-style: none;
+    padding: 0 0 0 24px;
+    margin: 0;
+}
+.side-menu li {
+    font-family: "Cormorant Garamond", serif;
+    margin-bottom: 28px;
+}
+.side-menu a {
+    font-family: "Cormorant Garamond", serif;
+    color: #fff;
+    text-decoration: none;
+    font-size: 25px;
+    letter-spacing: 1px;
+    transition: color 0.2s;
+}
+.side-menu a:hover {
+    color: #b6d0f7;
+}
+.side-menu-toggle {
+    font-family: "Cormorant Garamond", serif;
+    display: block;
+    position: fixed;
+    top: 24px;      /* увеличен отступ сверху */
+    left: 24px;     /* увеличен отступ слева */
+    z-index: 1202;  /* выше, чем у .header-combo */
+    background: #183d6d;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    width: 44px;
+    height: 44px;
+    font-size: 2rem;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(30,42,73,0.10);
+    transition: background 0.2s;
+}
+.side-menu-toggle:hover {
+    background: #1e2a49;
+}
+
+.header-combo {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1200; /* выше, чем у .side-menu и .side-menu.open */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    background: #ffffff;
+    padding: 20px 32px;
+    border-radius: 0 0 16px 16px;
+    box-shadow: 0 4px 24px rgba(30, 42, 73, 0.08);
+    max-width: none;
+    width: 100%;
+    margin: 0;
+}
+
+.side-menu,
+.side-menu.open {
+    z-index: 1201; /* ниже, чем у .header-combo */
+}
+
+/* Анимация появления */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.header-combo,
+.info-text,
+.side-menu-toggle,
+.sliders-row {
+    opacity: 0;
+    animation: fadeInUp 0.9s cubic-bezier(.23,1.02,.32,1) forwards;
+}
+
+.header-combo {
+    animation-delay: 0.2s;
+}
+
+.info-text {
+    animation-delay: 0.6s;
+}
+
+.sliders-row {
+    animation-delay: 1s;
+}
+
+.side-menu-toggle {
+    animation-delay: 1.4s;
+}
+
+/* Прелоадер */
+#preloader {
+    position: fixed;
+    z-index: 2000;
+    inset: 0;
+    background: #eaf3fa;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.5s;
+}
+#preloader.hide {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.loader-circle {
+    width: 64px;
+    height: 64px;
+    border: 6px solid #b6d0f7;
+    border-top: 6px solid #4e9cff;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    background: transparent;
+}
+
+@keyframes spin {
+    100% { transform: rotate(360deg); }
+}
+
+.about-text {
+    font-family: "IBM Plex Sans", sans-serif;
+    max-width: 600px;
+    margin: 32px auto 0 auto;
+    text-align: center;
+    font-size: 1.13rem;
+    color: #33405a;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(30, 42, 73, 0.04);
+    padding: 18px 28px;
+    letter-spacing: 0.2px;
+    opacity: 0;
+    animation: fadeInUp 0.9s cubic-bezier(.23,1.02,.32,1) forwards;
+    animation-delay: 0.8s;
+}
+.about-text h2 {
+    margin-top: 0;
+    margin-bottom: 10px;
+    font-size: 1.25rem;
+    color: #1e2a49;
+    font-family: "IBM Plex Sans", sans-serif;
+}
+
+.clients-title {
+    font-family: "IBM Plex Sans", sans-serif;
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: #1e2a49;
+    text-align: center;
+    margin: 48px auto 0 auto;
+    letter-spacing: 1px;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(30, 42, 73, 0.04);
+    max-width: 420px;
+    padding: 16px 0 14px 0;
+    opacity: 0;
+    animation: fadeInUp 0.9s cubic-bezier(.23,1.02,.32,1) forwards;
+    animation-delay: 0.5s
+}
+
+.contacts-section{
+    font-family: "IBM Plex Sans", sans-serif;
+    max-width: 600px;
+    margin: 48px auto 80px auto;
+    text-align: center;
+    font-size: 1.13rem;
+    color: #33405a;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(30, 42, 73, 0.04);
+    padding: 18px 28px;
+    letter-spacing: 0.2px;
+    opacity: 0;
+    animation: fadeInUp 0.9s cubic-bezier(.23,1.02,.32,1) forwards;
+    animation-delay: 1.2s;
+}

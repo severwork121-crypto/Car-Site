@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+
+    <!--FONTS-->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@300..700&family=REM:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Racing+Sans+One&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&display=swap" rel="stylesheet">
+    <title>WEB Site</title>
+
+</head>
+<body>
+    <div id="preloader">
+        <div class="loader-circle"></div>
+    </div>
+    <button class="side-menu-toggle" id="sideMenuToggle">&#9776;</button>
+    <nav class="side-menu" id="sideMenu">
+        <ul>
+            <li><a href="#">Каталог</a></li>
+            <li><a href="#">Услуги</a></li>
+            <li><a href="#">Цены</a></li>
+            <li><a href="#">Контакты</a></li>
+        </ul>
+    </nav>
+    <div class="header-combo">
+        <h1>Veloce Motors</h1>
+        <div class="verh"></div>
+    </div>
+
+    <div class="info-text">
+        <p>
+        Добро пожаловать в наш автосалон! Здесь вы найдете лучшие автомобили с гарантией качества и выгодными условиями покупки.
+        </p>
+    </div>
+
+    <div class="clients-title">
+        Почему выбирают нас?
+    </div>
+
+    <div class="about-text">
+        <p>
+            Veloce Motors — это команда профессионалов, которая занимается подбором, продажей и обслуживанием автомобилей премиум-класса. Мы ценим доверие клиентов и предлагаем только проверенные машины с прозрачной историей.
+        </p>
+    </div>
+
+    <div class="sliders-row">
+        <div class="slider-block">
+            <div class="slider-title">BMW</div>
+            <div class="slider" data-slider="0">
+                <button class="slider-btn prev">&#8592;</button>
+                <img class="slider-img" src="images/car1.jpg" alt="Машина 1">
+                <button class="slider-btn next">&#8594;</button>
+            </div>
+        </div>
+        <div class="slider-block">
+            <div class="slider-title">MERCEDES BENZ</div>
+            <div class="slider" data-slider="1">
+                <button class="slider-btn prev">&#8592;</button>
+                <img class="slider-img" src="images/car4.jpg" alt="Машина 2">
+                <button class="slider-btn next">&#8594;</button>
+            </div>
+        </div>
+        <div class="slider-block">
+            <div class="slider-title">PORSCHE</div>
+            <div class="slider" data-slider="2">
+                <button class="slider-btn prev">&#8592;</button>
+                <img class="slider-img" src="images/car7.jpg" alt="Машина 3">
+                <button class="slider-btn next">&#8594;</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="contacts-section">
+        <h2>Контакты</h2>
+        <p>Адрес: г. Москва, ул. Примерная, д. 1</p>
+        <p>Телефон: +7 (495) 123-45-67</p>
+        <p>Email: velocelux@mail.com</p>
+    </div>    
+
+    <script>
+        // Массивы картинок для каждого слайдера
+        const slidersImages = [
+            ['images/car1.jpg', 'images/car2.jpg', 'images/car3.jpg'],
+            ['images/car4.jpg', 'images/car5.jpg', 'images/car6.jpg'],
+            ['images/car7.jpg', 'images/car8.jpg', 'images/car9.jpg']
+        ];
+
+        // Для каждого слайдера отдельное состояние с плавной анимацией
+        document.querySelectorAll('.slider').forEach((slider, idx) => {
+            let current = 0;
+            const img = slider.querySelector('.slider-img');
+            const images = slidersImages[idx];
+
+            function showImage(index) {
+                img.classList.add('fade');
+                setTimeout(() => {
+                    img.src = images[index];
+                    img.onload = () => {
+                        img.classList.remove('fade');
+                    };
+                }, 400); // время совпадает с transition в CSS
+            }
+
+            slider.querySelector('.slider-btn.prev').onclick = () => {
+                current = (current - 1 + images.length) % images.length;
+                showImage(current);
+            };
+            slider.querySelector('.slider-btn.next').onclick = () => {
+                current = (current + 1) % images.length;
+                showImage(current);
+            };
+        });
+
+        // Всплывающее меню
+        const sideMenu = document.getElementById('sideMenu');
+        const sideMenuToggle = document.getElementById('sideMenuToggle');
+        sideMenuToggle.onclick = function(e) {
+            e.stopPropagation();
+            sideMenu.classList.toggle('open');
+            document.body.classList.toggle('menu-open');
+        };
+        // Закрытие меню при клике вне меню
+        document.addEventListener('click', function(e) {
+            if (!sideMenu.contains(e.target) && !sideMenuToggle.contains(e.target)) {
+                sideMenu.classList.remove('open');
+                document.body.classList.remove('menu-open');
+            }
+        });
+
+        window.addEventListener('load', function() {
+            const preloader = document.getElementById('preloader');
+            if (preloader) {
+                preloader.classList.add('hide');
+                setTimeout(() => preloader.remove(), 600);
+            }
+        });
+    </script>
+</body>
+</html>
